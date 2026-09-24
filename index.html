@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <span>Quote of the Day</span>
+            <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+                <i class="fas fa-sun"></i>
+            </button>
+        </header>
+        <div class="quote-area">
+            <i class="fas fa-quote-left"></i>
+            <p id="quote" class="quote" aria-live="polite">Never give up on your dreams.</p>
+            <i class="fas fa-quote-right"></i>
+        </div>
+        <div class="quote-options">
+            <label for="category">Collection</label>
+            <select id="category">
+                <option value="all">All quotes</option>
+                <option value="motivation">Motivation</option>
+                <option value="life">Life</option>
+                <option value="wisdom">Wisdom</option>
+                <option value="success">Success</option>
+            </select>
+        </div>
+            <div class="author">
+                <span>__</span>
+                <span class="name">John Doe</span>
+            </div>
+            <div class="buttons">
+                <div class="features">
+                    <ul>
+                        <li>
+                            <button class="sound" type="button" aria-label="Read quote aloud"><i class="fas fa-volume-up"></i></button>
+                        </li>
+                        <li>
+                            <button class="copy" type="button" aria-label="Copy quote"><i class="fas fa-copy"></i></button>
+                        </li>
+                        <li>
+                            <button class="favorite" type="button" aria-label="Add quote to favorites" aria-pressed="false"><i class="far fa-heart"></i></button>
+                        </li>
+                        <li>
+                            <button class="share" type="button" aria-label="Share quote"><i class="fas fa-share-nodes"></i></button>
+                        </li>
+                    </ul>
+                    <button class="new-quote" type="button"><span class="button-text">New Quote</span><span class="spinner" aria-hidden="true"></span></button>
+                </div>
+                <p class="copy-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="library-actions">
+                <button class="library-toggle" type="button" data-target="favorites-panel">Favorites <span class="favorite-count">0</span></button>
+                <button class="library-toggle" type="button" data-target="history-panel">History</button>
+            </div>
+            <label class="library-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <span class="visually-hidden">Search saved quotes</span>
+                <input id="library-search" type="search" placeholder="Search saved quotes...">
+            </label>
+            <section class="library-panel" id="favorites-panel" hidden>
+                <div class="panel-heading">
+                    <h2>Saved quotes</h2>
+                    <button class="clear-library" type="button" data-target="favorites-panel">Clear all</button>
+                </div>
+                <ul class="library-list favorites-list"></ul>
+            </section>
+            <section class="library-panel" id="history-panel" hidden>
+                <div class="panel-heading">
+                    <h2>Recent quotes</h2>
+                    <button class="clear-library" type="button" data-target="history-panel">Clear all</button>
+                </div>
+                <ul class="library-list history-list"></ul>
+            </section>
+            <footer>Made by Ayyaz <i class="fas fa-heart" aria-hidden="true"></i></footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
